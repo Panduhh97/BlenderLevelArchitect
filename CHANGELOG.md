@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.74.4 — cave floors, the rest of the fix
+
+- **Room Shape: Cave**: 0.74.3 still left patches of stripes when the level was seen from further away. A cave chamber now adds floor only where there is no tile (the rim up to the ring wall), flush with the tiles, so nothing overlaps.
+
 ## 0.74.3 — cave floors no longer flicker
 
 - **Room Shape: Cave**: the round floor under each chamber lay 3 mm above the floor tiles, and neighbouring ones at one height, so the floor showed stripes. It now lies under the tiles and only fills the rim up to the ring wall.

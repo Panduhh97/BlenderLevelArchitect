@@ -6,6 +6,7 @@ import random
 import bpy
 
 from .common import (
+    TILE_AIR,
     HORIZONTAL_NEIGHBORS, TILE_STAIR, TOWER_TAU, TOWER_TILE_W, WALKABLE, _direction_for_rotation,
     _set_input, _set_prop,
 )
@@ -89,7 +90,22 @@ def _add_corner_rounding_modifier(obj, radius):
     return mod
 
 
-CAVE_DISC_DROP = 0.02  # metres between a cave chamber's disc and the tile tops, and between overlapping discs
+def _clip_to_square(polygon, x, y, half):
+    """The part of a convex polygon inside the axis-aligned square centred at (x, y) (Sutherland-Hodgman)."""
+    for axis, sign, limit in ((0, 1, x + half), (0, -1, -(x - half)), (1, 1, y + half), (1, -1, -(y - half))):
+        out = []
+        for k, q in enumerate(polygon):
+            p = polygon[k - 1]
+            dp, dq = sign * p[axis] - limit, sign * q[axis] - limit
+            if (dp <= 0) != (dq <= 0):
+                t = dp / (dp - dq)
+                out.append((p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t))
+            if dq <= 0:
+                out.append(q)
+        polygon = out
+        if not polygon:
+            break
+    return polygon
 
 
 def _build_round_room_floor_mesh(solver, tile_size, fine_level_height, room_shape_sides, epsilon=0.003, thickness=0.0):
@@ -114,7 +130,7 @@ def _build_round_room_floor_mesh(solver, tile_size, fine_level_height, room_shap
     material list (room_materials[room_ids_in_order[k]])."""
     verts, faces, material_indices = [], [], []
     room_ids_in_order = []
-    under = []  # (x, y, rx, ry, floor z, layer) of the discs placed under the tiles
+    rim_cells = set()  # cells a cave chamber has already filled, so two chambers never put a face in one place
     for room_id, room in enumerate(solver.rooms):
         if solver.room_shapes.get(room_id) != 'ROUND':
             continue
@@ -150,16 +166,6 @@ def _build_round_room_floor_mesh(solver, tile_size, fine_level_height, room_shap
         rx = (rw / 2.0) * tile_size
         ry = (rl / 2.0) * tile_size
 
-        if room_id not in solver.ported_rooms:
-            # A cave chamber keeps its floor tiles, and chambers overlap each other. A disc 3 mm above the tiles, or two
-            # discs at one height, flicker in the viewport: put the disc under the tiles (it only fills the rim out to
-            # the ring wall) and give overlapping discs different depths.
-            taken = {layer for ox, oy, orx, ory, oz, layer in under
-                     if oz == room['z'] and abs(cx - ox) < rx + orx and abs(cy - oy) < ry + ory}
-            layer = next(k for k in range(len(under) + 1) if k not in taken)
-            under.append((cx, cy, rx, ry, room['z'], layer))
-            world_z = room['z'] * fine_level_height + z_offset - CAVE_DISC_DROP * (layer + 1)
-
         if room_id in solver.ported_rooms:
             # the only floor of the room: a smooth slab out to the rim, plus a strip under each doorway out to the rectangle's edge
             z0 = world_z + 0.002                     # above the doorway sills of the ring, which lie at floor height
@@ -184,13 +190,29 @@ def _build_round_room_floor_mesh(solver, tile_size, fine_level_height, room_shap
             room_ids_in_order.append(room_id)
             continue
 
-        i = len(verts)
-        for s in range(room_shape_sides):
-            angle = 2.0 * math.pi * s / room_shape_sides
-            verts.append((cx + rx * math.cos(angle), cy + ry * math.sin(angle), world_z))
-        faces.append(tuple(i + s for s in range(room_shape_sides)))
-        material_indices.append(len(room_ids_in_order))
-        room_ids_in_order.append(room_id)
+        # A cave chamber keeps its floor tiles. Anything laid over (or just under) them flickers in the viewport, so only
+        # the part of the ellipse that has no tile is built, flush with the tile tops: the rim out to the ring wall.
+        ellipse = [(cx + rx * math.cos(2.0 * math.pi * s / room_shape_sides),
+                    cy + ry * math.sin(2.0 * math.pi * s / room_shape_sides)) for s in range(room_shape_sides)]
+        slot = len(room_ids_in_order)
+        before = len(faces)
+        for xi in range(x - 1, x + rw + 1):
+            for yi in range(y - 1, y + rl + 1):
+                cell = (xi, yi, room['z'])
+                if cell in rim_cells or not solver.in_bounds(*cell) or solver.grid[xi][yi][room['z']] != TILE_AIR:
+                    continue
+                piece = _clip_to_square(ellipse, xi * tile_size, yi * tile_size, tile_size / 2.0)
+                # a rim that only touches a cell's edge clips to a sliver with no area
+                area = sum(piece[k - 1][0] * q[1] - q[0] * piece[k - 1][1] for k, q in enumerate(piece))
+                if len(piece) < 3 or abs(area) < 0.002 * tile_size * tile_size:
+                    continue
+                rim_cells.add(cell)
+                i = len(verts)
+                verts.extend((px, py, world_z - epsilon) for px, py in piece)
+                faces.append(tuple(range(i, i + len(piece))))
+                material_indices.append(slot)
+        if len(faces) > before:
+            room_ids_in_order.append(room_id)
     return verts, faces, material_indices, room_ids_in_order
 
 
