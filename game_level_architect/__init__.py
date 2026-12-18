@@ -18,7 +18,7 @@
 bl_info = {
     "name": "Game Architect",
     "author": "Ivica Sršan",
-    "version": (0, 74, 1),
+    "version": (0, 74, 2),
     "blender": (4, 2, 0),
     "location": "View3D > Sidebar > Game Architect Tab",
     "description": "Procedural levels, worlds, characters, vehicles, items and animation libraries for games.",

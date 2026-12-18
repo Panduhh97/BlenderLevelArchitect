@@ -14,7 +14,7 @@ from .common import (
     INTERIOR_PROPS_OBJECT_NAME, PROPS_DECORATION_OBJECT_NAME, PROPS_LIGHT_NAME_PREFIX,
     PROPS_TORCH_OBJECT_NAME, ROUND_FLOOR_OBJECT_NAME, STAIRS_OBJECT_NAME, TILE_AIR,
     TOWER_LIGHT_PREFIX, TOWER_OBJECT_NAME, WALLS_OBJECT_NAME, WALLS_ROUND_OBJECT_NAME,
-    _fine_level_height,
+    WINDOWS_OBJECT_NAME, _fine_level_height,
 )
 from .solver import WFC_Level_Solver
 from .geonodes import create_geometry_nodes_modifier
@@ -26,7 +26,7 @@ from .materials import (
 )
 from .scene import (
     _get_or_create_collection, _objects_matching_prefix, _read_blueprint_points,
-    _style_for_logical_floor,
+    _remove_objects_by_prefix, _style_for_logical_floor,
 )
 from .meshes import (
     _add_viewport_color_attribute, _build_round_room_floor_mesh, _update_debug_snapshot,
@@ -110,6 +110,16 @@ class OBJECT_OT_GenerateGameBlueprint(bpy.types.Operator):
             stair_bend_style=scene.wfc_stair_bend_style,
         )
         solver.solve()
+
+        # Everything Steps 2-5 built belongs to the old layout: left in place,
+        # its doors and stairs would hang where no room or corridor is now.
+        # Frozen copies are renamed with a prefix, so none of these match them.
+        for base_name in (
+            WALLS_OBJECT_NAME, WALLS_ROUND_OBJECT_NAME, WINDOWS_OBJECT_NAME, STAIRS_OBJECT_NAME,
+            DOORS_OBJECT_NAME, DOORS_ROUND_OBJECT_NAME, PROPS_TORCH_OBJECT_NAME,
+            PROPS_DECORATION_OBJECT_NAME, PROPS_LIGHT_NAME_PREFIX,
+        ):
+            _remove_objects_by_prefix(base_name)
 
         mesh_name = BLUEPRINT_OBJECT_NAME
         if mesh_name in bpy.data.objects:

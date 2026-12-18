@@ -148,6 +148,7 @@ bpy.ops.object.generate_level_walls()
 wall_n = [o for o in bpy.data.objects if o.name.startswith(addon.WALLS_OBJECT_NAME) and not o.name.startswith(addon.WALLS_ROUND_OBJECT_NAME)][0]
 check("Room colors off: two materials again (brick, stone)", len(wall_n.data.materials) == 2)
 scene.wfc_masonry_room_colors = True
+bpy.ops.object.generate_level_doors()  # Step 1 above removed the doors of the old layout
 doors_m = [o for o in bpy.data.objects if o.name.startswith(addon.DOORS_OBJECT_NAME) and "_Panel_" not in o.name and not o.name.startswith(addon.DOORS_ROUND_OBJECT_NAME)]
 check("Stone frames: with Masonry walls the door frame object uses the dressed-stone material in its ordinary slot",
       len(doors_m) >= 1 and all(o.data.materials[0].name == "LA_Tower_Stone" for o in doors_m), str([o.data.materials[0].name for o in doors_m]))

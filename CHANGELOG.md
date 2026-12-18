@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.74.2 — Step 1 clears the old layout
+
+- **Step 1** now removes the walls, stairs, doors and props of the previous layout. Before, they stayed in the scene until their own step was run again, so old doors and stairs could hang in the air. Frozen copies are not touched.
+
 ## 0.74.1 — Spread Out leaves nothing on the water's edge
 
 - **Spread Out** could move a thing to a spot where part of its base was still in the water (a gate on the edge of a pond). A new place now has to be completely dry, with a small margin.

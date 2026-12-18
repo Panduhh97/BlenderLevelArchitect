@@ -46,7 +46,7 @@ the exact settings behind the last generation.
 ## Building a level
 
 The steps build on each other's output, in order. Steps 2–5 can each be re-run on their own after tweaking their
-settings without regenerating the blueprint; regenerating Step 1 rebuilds everything (new seed unless *Random Seed* is off).
+settings without regenerating the blueprint; regenerating Step 1 rebuilds the layout and removes the walls, stairs, doors and props built for the old one (frozen copies stay) (new seed unless *Random Seed* is off).
 
 | Step | Tab | What it builds |
 |---|---|---|
