@@ -84,6 +84,7 @@ _MODULES = (
     "craft",
     "proving",
     "cave",
+    "layout",
     "ui",
     "modes",
 )

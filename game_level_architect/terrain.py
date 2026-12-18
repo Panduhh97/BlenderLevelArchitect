@@ -1010,6 +1010,7 @@ def _plan_build_terrain(context, root, resolved, node, path):
                 bmesh_.materials.append(mat_)
             bobj = bpy.data.objects.new(bmesh_.name, bmesh_)
             context.scene.collection.objects.link(bobj)
+            bobj["gla_bridge_spans"] = [v for a_, b_, _za, _zb, half_ in bridges for v in (a_[0], a_[1], b_[0], b_[1], half_)]
             _plan_adopt_objects(context.scene, path + ("bridges",), info["world"], [bobj])
     stats = {"min": float(heights.min()), "max": float(heights.max()), "rivers": river_stats, "bridges": len(bridges)}
     if tp["water"] and heights.min() < sea - 0.2:

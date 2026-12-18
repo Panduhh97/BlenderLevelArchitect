@@ -127,6 +127,8 @@ for _o in list(bpy.data.objects):
         bpy.data.objects.remove(_o)
 wgs = addon.generate_world(800.0, 8.0, 3)
 wgb = addon.world_build(bpy.context, wgs, 32, monuments=False)
+_wg_br = [o_ for c_ in wgb["chunks"].values() for o_ in c_["objects"] if "_Bridge" in o_.name]
+check("World build: an arched bridge stands at every river crossing of a road", len(_wg_br) == sum(len(r_["bridges"]) for r_ in wgs["roads"]), "%d %d" % (len(_wg_br), sum(len(r_["bridges"]) for r_ in wgs["roads"])))
 check("World build: 800 m at 8 m cells in chunks of 32 cells gives 4 x 4 chunks, each with its ground", sorted(wgb["chunks"]) == ["c%d_%d" % (i_, j_) for j_ in range(4) for i_ in range(4)]
       or len(wgb["chunks"]) == 16, str(len(wgb["chunks"])))
 check("World build: every chunk has a terrain object with vertex colours and UVs", all(any("Terrain" in o_.name and "Col" in o_.data.color_attributes and o_.data.uv_layers for o_ in c_["objects"]) for c_ in wgb["chunks"].values()))

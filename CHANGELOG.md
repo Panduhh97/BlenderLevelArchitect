@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased
+
+- **Check Layout / Spread Out** (new *Layout & Parts* panel): *Check Layout* reports and selects whatever floats, stands in water, overlaps something else or blocks a bridge; *Spread Out* drops the floating things and moves the others to the nearest free, dry spot on the ground (Undo brings them back). Nothing moves without a click. It works on hand-built scenes and on plan buildings; no AI, no server.
+- **Ready parts** at the 3D cursor: arched bridge (reaches from bank to bank over water), stone lantern, torii, pagoda, ruined columns. Each stands on the ground below the cursor.
+- **Bridges in generated worlds**: every place where a road crosses a river now has an arched bridge (the road used to run straight through the water).
+- `run_blender_tests.sh` now fails when the test script itself crashes.
+
 ## 0.73.0 — Paint selected faces, symmetric unwrap
 
 - **Unwrap Symmetric** (Paint by hand box): unwraps the selected meshes (along the seams you marked, or automatically when there are none) and lays the UV islands of mirrored parts exactly over each other, per the Mirror X / Y / Z buttons, so one stroke paints both sides. No more stacking islands by hand in the UV editor. For your own meshes; generated characters and vehicles keep their atlas layout.

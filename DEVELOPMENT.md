@@ -1064,6 +1064,11 @@ GN complexity there specifically.
 
 ---
 
+- [x] **Layout check, Spread Out, ready parts** (unreleased, `game_level_architect/layout.py`, tests in
+      `tests/suite/30_layout.py`): scene objects classified as ground / water / bridge / thing, BVH ray casts for
+      support and water depth, convex-hull overlap, spiral search for a free spot; arched bridges at the world
+      generator's river crossings.
+
 ## 3. Known issues / things that need fixing
 
 - [ ] **`docs/palette_downgraded-32.hex` (the master palette source) has 32 colors, but only 31 made it into

@@ -18,6 +18,7 @@ from .water import _terrain_water_mesh, _water_material, _water_shader
 from .cities import terrace_city_heightmap
 from .world import WG_BIOME_COLORS, WG_MOUNTAIN, WG_OCEAN, _wg_mesh_from_arrays, plan_world
 from .terrain import _plan_build_nodes
+from .layout import _world_bridges
 
 
 def world_build(context, w, chunk_cells=64, monuments=True, skin=""):
@@ -153,6 +154,7 @@ def world_build(context, w, chunk_cells=64, monuments=True, skin=""):
         rm = _wg_mesh_from_arrays("Road_" + cid, verts, faces)
         rm.materials.append(mat_road)
         info["objects"].append(new_obj("WG_%s_Roads" % cid, rm, (info["x"], info["y"], 0.0)))
+    _world_bridges(context, w, chunks, coll, k)
     # monuments: each is its plan, standing on its levelled ground, styled by biome
     if monuments:
         ids = set(plan_list_ids())

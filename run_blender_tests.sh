@@ -19,4 +19,4 @@ if ! command -v "$BLENDER" >/dev/null 2>&1 && [ ! -x "$BLENDER" ]; then
     exit 1
 fi
 
-"$BLENDER" --background --factory-startup --python "$SCRIPT_DIR/tests/blender_headless_test.py"
+"$BLENDER" --background --factory-startup --python-exit-code 1 --python "$SCRIPT_DIR/tests/blender_headless_test.py"

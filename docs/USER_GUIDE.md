@@ -420,6 +420,25 @@ Size is 400-8000 m (default 2000), cell size 1-16 m (default 4). The same seed a
 Without `--build` the folder gets `world.json`, `height16.png`, `height.f32`, `biome.png` and `overview.png`.
 From Python: `generate_world(size, res, seed, erosion=0.5, meander=0.8)`, then `world_build` and `world_export_chunks`.
 
+## Layout check and ready parts
+
+The **Layout & Parts** panel works on whatever is in the scene.
+
+- **Check Layout** lists and selects things that float, stand in water, overlap each other or block a bridge. It changes nothing.
+- **Spread Out** drops floating things and moves the other offenders to the nearest free, dry spot. The larger of two overlapping things keeps its place. Undo brings everything back.
+
+How objects are read:
+
+- **Ground**: names containing *Terrain, Ground, Floor, Land, Teren, Tlo, Pod*, any wide flat slab, and generated level geometry. Without any ground, the z = 0 plane counts.
+- **Water**: names containing *Water, River, Sea, Lake, Pond, Voda, Jezero, Rijeka*.
+- **A thing**: everything else; an object moves together with its parent and children, a plan building as one piece.
+- A small thing wholly inside a much larger footprint (a chair in a house) is not an overlap.
+- If a guess is wrong, give the object a custom property `gla_layout` with the value `ground`, `water`, `thing` or `ignore`.
+
+Limits: footprints are convex outlines, so the inner corner of an L-shaped object counts as taken. Fences, roads and merged vegetation of plans are not checked. Buildings placed by a plan's layout rules go back on **Build** unless you **Freeze** the plan first (the report says which).
+
+**Add a part** puts an arched bridge, stone lantern, torii, pagoda or ruined columns at the 3D cursor, standing on the ground below it. Angle, size, length and the number of floors or columns are in the redo panel.
+
 ## Exporting
 
 **Export** mode (or the workspace panel in that mode).

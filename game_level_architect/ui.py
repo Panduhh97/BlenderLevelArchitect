@@ -20,6 +20,7 @@ from .level_ops import (
 from .structures import OBJECT_OT_GenerateLevelCastle, OBJECT_OT_GenerateLevelTower
 from .proving import _draw_course
 from .cave import _draw_cave
+from .layout import LAYOUT_CLASSES
 from .plan_format import PlanError, plan_list_ids, plan_read_from_blend, plan_summary
 from .plan_ops import (
     OBJECT_OT_ExportTilemapPackage, OBJECT_OT_ExportWorldChunks, OBJECT_OT_InkBlockout,
@@ -880,7 +881,7 @@ classes = (
     VIEW3D_PT_GameLevelArchitect,
     VIEW3D_MT_GLAPlanAdd,
     VIEW3D_PT_GLAPlans,
-)
+) + LAYOUT_CLASSES
 
 
 # Wall Height, Door Height, Level Height, and Sub-Levels per Floor need to
