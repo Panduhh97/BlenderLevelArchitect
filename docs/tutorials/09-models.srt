@@ -1,0 +1,87 @@
+1
+00:00:00,000 --> 00:00:06,650
+Game Architect also generates models for your game: humanoid characters, vehicles, weapons, buildings, ships and aircraft.
+
+2
+00:00:07,450 --> 00:00:09,643
+Switch to Models mode and choose Humanoid.
+
+3
+00:00:09,643 --> 00:00:14,393
+You get a skeleton with Mixamo bone names, in a T pose, with a separate part on every bone.
+
+4
+00:00:14,393 --> 00:00:16,690
+Set the height, bulk and gear, and generate.
+
+5
+00:00:17,490 --> 00:00:20,399
+Vehicles include a tank, a jeep, a truck and artillery.
+
+6
+00:00:20,399 --> 00:00:25,160
+Turret, barrel and wheels are separate objects, with their pivots where a game turns them.
+
+7
+00:00:25,960 --> 00:00:32,990
+There are thirty nine buildings for strategy games, each on a footprint of whole four metre cells, with your owner color as the accent.
+
+8
+00:00:33,790 --> 00:00:35,639
+Every model can be painted by hand.
+
+9
+00:00:35,639 --> 00:00:40,500
+The Paint by hand box starts Texture Paint, with mirroring, so one stroke paints both sides.
+
+10
+00:00:41,300 --> 00:00:49,213
+In Animations mode, clips that you download yourself, for example from Mixamo, are turned into one library, which you can add to a generated character.
+
+11
+00:00:49,213 --> 00:00:51,100
+The add-on ships no animation files.
+
+12
+00:00:51,900 --> 00:00:53,456
+Characters have many settings.
+
+13
+00:00:53,456 --> 00:01:01,080
+Height, shoulders, hips, legs and arms change the body, you can give them four arms, and add gear such as a shoulder pad, a backpack or an antenna.
+
+14
+00:01:01,880 --> 00:01:08,915
+The item kind makes weapons and pickups, such as a rifle, a sword, a health pack or a key, and also a turret, a container and a generator.
+
+15
+00:01:08,915 --> 00:01:11,770
+A weapon can be placed straight into a character's hand.
+
+16
+00:01:12,570 --> 00:01:17,802
+There are also ships and aircraft, from a gunboat and a submarine to a jet fighter and a helicopter.
+
+17
+00:01:17,802 --> 00:01:21,830
+Turrets, rotors and propellers are separate parts, ready to move in the game.
+
+18
+00:01:22,630 --> 00:01:24,311
+You can also use your own parts.
+
+19
+00:01:24,311 --> 00:01:29,880
+Model a mesh, select it, choose which part it replaces, and it survives when you generate the model again.
+
+20
+00:01:30,680 --> 00:01:39,970
+Characters and vehicles get a painted texture atlas with a pattern such as panels, stripes or camouflage, and vehicles have a separate team color material that a game can swap.
+
+21
+00:01:40,770 --> 00:01:43,795
+Each model exports to a G L B file, ready for your engine.
+
+22
+00:01:43,795 --> 00:01:46,090
+The last video is about exporting and Godot.

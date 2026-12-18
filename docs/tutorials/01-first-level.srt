@@ -1,0 +1,139 @@
+1
+00:00:00,000 --> 00:00:03,508
+Game Architect is a Blender add-on that builds game levels for you.
+
+2
+00:00:03,508 --> 00:00:07,540
+In this video you will install it and make your first dungeon, in five steps.
+
+3
+00:00:08,340 --> 00:00:11,284
+Download the zip file from the releases page on GitHub.
+
+4
+00:00:11,284 --> 00:00:17,974
+In Blender, open Edit, Preferences, Add-ons, choose Install from Disk, pick the zip, and make sure Game Architect is enabled.
+
+5
+00:00:17,974 --> 00:00:19,580
+It needs Blender 4.2 or newer.
+
+6
+00:00:20,380 --> 00:00:23,514
+Press N in the 3D viewport and open the Game Architect tab.
+
+7
+00:00:23,514 --> 00:00:25,746
+The buttons at the top choose a work mode.
+
+8
+00:00:25,746 --> 00:00:28,880
+We stay in Level mode, which is for dungeons and interiors.
+
+9
+00:00:29,680 --> 00:00:31,041
+Step one is the blueprint.
+
+10
+00:00:31,041 --> 00:00:33,134
+It lays out rooms, corridors and stairs.
+
+11
+00:00:33,134 --> 00:00:36,013
+Press Generate Blueprint, and there is your floor plan.
+
+12
+00:00:36,013 --> 00:00:39,310
+Every level has a seed, so you can get the same one back later.
+
+13
+00:00:40,110 --> 00:00:41,470
+Step two builds the walls.
+
+14
+00:00:41,470 --> 00:00:43,563
+Open the Walls tab and press the button.
+
+15
+00:00:43,563 --> 00:00:49,110
+The default is plain boxes, so first set Wall Style to Masonry, for textured brick walls with a stone cap.
+
+16
+00:00:49,910 --> 00:00:52,750
+Steps three and four live in the Stairs and Doors tab.
+
+17
+00:00:52,750 --> 00:00:59,060
+Stairs connect the floors, and doors are added wherever a corridor enters a room, together with an entrance and an exit.
+
+18
+00:00:59,860 --> 00:01:05,620
+Step five adds life: torches on the walls, each with a real light, and decoration such as crates and barrels.
+
+19
+00:01:06,420 --> 00:01:12,106
+At the top of Level mode there are four presets: isometric, first person, compact roguelike and megadungeon.
+
+20
+00:01:12,106 --> 00:01:15,054
+A preset sets a group of settings for that kind of game.
+
+21
+00:01:15,054 --> 00:01:17,370
+Press step one afterwards to see the result.
+
+22
+00:01:18,170 --> 00:01:22,232
+If you change your mind, steps two to five can each be run again on their own.
+
+23
+00:01:22,232 --> 00:01:24,314
+Only step one rebuilds the whole layout.
+
+24
+00:01:24,314 --> 00:01:28,480
+So you can try another wall style or other props without losing your floor plan.
+
+25
+00:01:29,280 --> 00:01:31,476
+In the Setup tab there is a Tools section.
+
+26
+00:01:31,476 --> 00:01:38,900
+Separate by Floor or Room splits the floor into one object for every room, and Freeze for Texture Work protects your level while you paint it.
+
+27
+00:01:39,700 --> 00:01:41,886
+At the bottom you find the debug section.
+
+28
+00:01:41,886 --> 00:01:45,298
+Copy Parameters copies every setting behind the last generation.
+
+29
+00:01:45,298 --> 00:01:49,030
+Paste it into a bug report, and the same level can be rebuilt exactly.
+
+30
+00:01:49,830 --> 00:01:53,515
+If you prefer a ready made layout, press Open Game Architect Workspace.
+
+31
+00:01:53,515 --> 00:01:58,550
+It puts the mode switch and the five steps in order, with a check mark on the ones you have done.
+
+32
+00:01:59,350 --> 00:02:02,011
+And that is a complete level, built in five clicks.
+
+33
+00:02:02,011 --> 00:02:05,612
+There is also a Generate All Steps button that does them all at once.
+
+34
+00:02:05,612 --> 00:02:08,116
+In the next video we shape the rooms and floors.
+
+35
+00:02:08,116 --> 00:02:09,160
+Thanks for watching.

@@ -1,0 +1,75 @@
+1
+00:00:00,000 --> 00:00:00,983
+The level is ready.
+
+2
+00:00:00,983 --> 00:00:03,930
+Now let us take it out of Blender and into a game engine.
+
+3
+00:00:04,730 --> 00:00:05,909
+Switch to Export mode.
+
+4
+00:00:05,909 --> 00:00:11,161
+Export Level writes everything that was generated into one G L B file, optionally with the lights.
+
+5
+00:00:11,161 --> 00:00:14,270
+Export Collision Mesh writes only floor, walls and stairs.
+
+6
+00:00:15,070 --> 00:00:24,210
+Export Game Package adds a JSON file next to the model: walkable areas, entrance and exit, rooms, stairs, torches, and gameplay data such as enemy spawns, loot, locks and keys.
+
+7
+00:00:25,010 --> 00:00:31,130
+Game Ready export writes levels of detail and collision meshes for everything visible, without changing your scene.
+
+8
+00:00:31,930 --> 00:00:34,382
+For Godot there is an add-on in the repository.
+
+9
+00:00:34,382 --> 00:00:42,470
+Copy the gla import folder into your project, and a game package becomes a scene with collision, a navigation mesh, markers, locked doors and torch lights.
+
+10
+00:00:43,270 --> 00:00:45,298
+The gameplay data has its own settings.
+
+11
+00:00:45,298 --> 00:00:52,580
+You choose how many enemies appear, the chance of loot, and how many rooms are locked, each with a key placed where the player can reach it.
+
+12
+00:00:53,380 --> 00:01:00,860
+For levels with several floors you can export one package for each floor, with positions relative to that floor, and links between the stairs.
+
+13
+00:01:01,660 --> 00:01:09,550
+In the game ready export you choose the collision naming: nodes that Godot turns into static bodies by itself, or separate meshes for other engines.
+
+14
+00:01:10,350 --> 00:01:12,903
+The repository also has a demo project for Godot.
+
+15
+00:01:12,903 --> 00:01:19,260
+It loads a package with collision, doors, keys, loot, enemies and the exit, so you can walk through your level right away.
+
+16
+00:01:20,060 --> 00:01:27,550
+Positions in the package are already in engine coordinates, with x to the right, y up, and z pointing back, so you do not need to convert anything.
+
+17
+00:01:28,350 --> 00:01:31,929
+That is the whole path, from an empty scene to a level in your game.
+
+18
+00:01:31,929 --> 00:01:34,297
+The code and the documentation are on GitHub.
+
+19
+00:01:34,297 --> 00:01:36,560
+Thanks for watching, and have fun building.

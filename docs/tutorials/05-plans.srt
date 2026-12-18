@@ -1,0 +1,91 @@
+1
+00:00:00,000 --> 00:00:03,425
+Plans describe a whole site: a house, a farm, a fortress or a town.
+
+2
+00:00:03,425 --> 00:00:06,850
+Game Architect builds it, and you can change it and build it again.
+
+3
+00:00:07,650 --> 00:00:11,018
+Switch to Plans mode, open the Add a plan menu and choose a house.
+
+4
+00:00:11,018 --> 00:00:15,610
+It appears in the list, and Build turns it into walls, doors, windows, a stair and a roof.
+
+5
+00:00:16,410 --> 00:00:18,521
+A farm is a plan with several buildings.
+
+6
+00:00:18,521 --> 00:00:23,850
+They are placed automatically inside a fence, they never overlap, and their doors face the right way.
+
+7
+00:00:24,650 --> 00:00:26,360
+The style changes the whole look.
+
+8
+00:00:26,360 --> 00:00:32,940
+Here is the same kind of village in the Chinese style, and there are also medieval, Egyptian, Mexican, Inca, modern and alpine.
+
+9
+00:00:33,740 --> 00:00:34,524
+Plans scale up.
+
+10
+00:00:34,524 --> 00:00:40,690
+This is a walled town: a stone wall with towers and a gate, streets in a ring and spoke pattern, lined with buildings.
+
+11
+00:00:41,490 --> 00:00:44,366
+Under each plan there are also Freeze, Save and Remove.
+
+12
+00:00:44,366 --> 00:00:49,910
+Freeze keeps the current positions, so you can move buildings by hand, and Save writes the plan to a file.
+
+13
+00:00:50,710 --> 00:00:52,592
+Besides the style there is a shape.
+
+14
+00:00:52,592 --> 00:00:59,850
+Regular gives rectangles and straight streets, round gives circles and ring roads, and organic gives free outlines and winding streets.
+
+15
+00:00:59,850 --> 00:01:01,140
+Here is an organic farm.
+
+16
+00:01:01,940 --> 00:01:09,960
+Small huts can be built from different materials: straw, branches, timber, cob, earthbags or aircrete, in shapes such as boxes, domes, tunnels and silos.
+
+17
+00:01:10,760 --> 00:01:14,478
+A fortress brings together a keep, walls and corner towers in one plan.
+
+18
+00:01:14,478 --> 00:01:18,510
+Every part is its own entry, so you can change one without touching the rest.
+
+19
+00:01:19,310 --> 00:01:21,824
+To change a detail, use the edit a parameter box.
+
+20
+00:01:21,824 --> 00:01:27,620
+Type the node, the key and the value, for example the style or the fence height, press Set, and then Build again.
+
+21
+00:01:28,420 --> 00:01:32,576
+Plans are saved inside your blend file and can be written to a small text file.
+
+22
+00:01:32,576 --> 00:01:37,310
+Building again replaces the earlier result, and the same plan always gives the same place.
+
+23
+00:01:38,110 --> 00:01:40,910
+Next: turning a picture of a floor plan into a house.

@@ -1,0 +1,103 @@
+1
+00:00:00,000 --> 00:00:06,010
+In this video we change the shape of a level: the size of the map, the rooms, round walls, caves, and several floors.
+
+2
+00:00:06,810 --> 00:00:08,630
+Everything starts in the Setup tab.
+
+3
+00:00:08,630 --> 00:00:11,541
+Width and length set the size of the map, in grid cells.
+
+4
+00:00:11,541 --> 00:00:13,517
+A bigger map has space for more rooms.
+
+5
+00:00:13,517 --> 00:00:17,260
+Turn Random Seed off when you want to compare settings on the same seed.
+
+6
+00:00:18,060 --> 00:00:19,255
+Open the Rooms section.
+
+7
+00:00:19,255 --> 00:00:25,230
+Here you choose how many rooms there are, how big they can be, and their shape: rectangular, round, mixed, or cave.
+
+8
+00:00:26,030 --> 00:00:32,140
+Round rooms get a smooth floor, and a wall that follows the curve, with a real opening wherever a corridor connects.
+
+9
+00:00:32,940 --> 00:00:38,240
+Cave turns the whole floor into winding tunnels and round chambers, all connected into one network.
+
+10
+00:00:39,040 --> 00:00:40,704
+Levels can have several floors.
+
+11
+00:00:40,704 --> 00:00:42,904
+Raise the floor count and generate again.
+
+12
+00:00:42,904 --> 00:00:46,660
+Stairs connect the floors, and step three of the workflow builds them.
+
+13
+00:00:47,460 --> 00:00:48,945
+There is also a mixed shape.
+
+14
+00:00:48,945 --> 00:00:54,460
+Every room is then either rectangular or round, chosen at random, which makes a level feel less regular.
+
+15
+00:00:55,260 --> 00:00:58,213
+For round rooms you can set how many sides the wall has.
+
+16
+00:00:58,213 --> 00:01:01,430
+Few sides give angular rooms, many sides give smooth circles.
+
+17
+00:01:01,430 --> 00:01:05,490
+Corridors always enter in the middle of a side, so every doorway sits square.
+
+18
+00:01:06,290 --> 00:01:08,568
+Each floor can also have its own character.
+
+19
+00:01:08,568 --> 00:01:15,350
+With per floor overrides you blend room size, shape and style for every floor, for example round halls upstairs and caves below.
+
+20
+00:01:16,150 --> 00:01:24,860
+In floors and elevation you can also split a floor into sub levels, so some rooms sit higher than others, or use corridor stairs that climb along the corridor itself.
+
+21
+00:01:25,660 --> 00:01:27,743
+Two more switches help with the camera.
+
+22
+00:01:27,743 --> 00:01:33,940
+Add Ceiling closes every room for a first person game, and Isometric Mode hides the ceiling again, like a dollhouse.
+
+23
+00:01:34,740 --> 00:01:38,585
+When you find a layout you like, turn Random Seed off and note the number.
+
+24
+00:01:38,585 --> 00:01:41,390
+The same seed and settings always give the same level.
+
+25
+00:01:42,190 --> 00:01:47,797
+Small changes in these settings give very different levels, so try a few seeds until you find one you like.
+
+26
+00:01:47,797 --> 00:01:50,050
+Next we look at walls, materials and props.

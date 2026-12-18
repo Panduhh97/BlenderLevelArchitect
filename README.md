@@ -343,6 +343,23 @@ levels above a basement, on stilts, as dwelling or storage — and they can be *
 
 ## Tutorials
 
+The tutorial series, one short video per feature:
+
+| # | Video | Length | Subtitles |
+|---|---|---|---|
+| 1 | [Install and your first level](docs/tutorials/01-first-level.mp4) | 2:09 | [srt](docs/tutorials/01-first-level.srt) |
+| 2 | [Rooms and floors](docs/tutorials/02-rooms-and-floors.mp4) | 1:50 | [srt](docs/tutorials/02-rooms-and-floors.srt) |
+| 3 | [Walls, materials and props](docs/tutorials/03-walls-and-props.mp4) | 1:52 | [srt](docs/tutorials/03-walls-and-props.srt) |
+| 4 | [Towers, castles and caves](docs/tutorials/04-towers-castles-caves.mp4) | 1:43 | [srt](docs/tutorials/04-towers-castles-caves.srt) |
+| 5 | [Plans](docs/tutorials/05-plans.mp4) | 1:41 | [srt](docs/tutorials/05-plans.srt) |
+| 6 | [A house from a picture](docs/tutorials/06-house-from-picture.mp4) | 1:32 | [srt](docs/tutorials/06-house-from-picture.srt) |
+| 7 | [Terrain and worlds](docs/tutorials/07-terrain-and-worlds.mp4) | 1:34 | [srt](docs/tutorials/07-terrain-and-worlds.srt) |
+| 8 | [Layout check](docs/tutorials/08-layout-check.mp4) | 1:41 | [srt](docs/tutorials/08-layout-check.srt) |
+| 9 | [Models and animations](docs/tutorials/09-models.mp4) | 1:46 | [srt](docs/tutorials/09-models.srt) |
+| 10 | [Export to Godot](docs/tutorials/10-export-to-godot.mp4) | 1:37 | [srt](docs/tutorials/10-export-to-godot.srt) |
+
+### Older recordings
+
 Short screen recordings of the level generator (they predate the work modes, towers, castles and plans; the five level steps are unchanged):
 
 - **Showcase** — [docs/showcase.mp4](docs/showcase.mp4), ~19 s
