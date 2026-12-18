@@ -1,0 +1,119 @@
+1
+00:00:00,000 --> 00:00:07,136
+You placed a few things by hand, and now something is floating, something is standing in the pond, and two buildings share the same spot.
+
+2
+00:00:07,136 --> 00:00:10,990
+Game Architect can find these mistakes for you, and fix them in one click.
+
+3
+00:00:11,790 --> 00:00:15,237
+Open the sidebar with the N key and choose the Game Architect tab.
+
+4
+00:00:15,237 --> 00:00:17,640
+The panel you need is called Layout and Parts.
+
+5
+00:00:17,640 --> 00:00:20,460
+It has two main buttons: Check Layout, and Spread Out.
+
+6
+00:00:21,260 --> 00:00:22,443
+Here is a small garden.
+
+7
+00:00:22,443 --> 00:00:24,654
+It has ground, a pond, and several objects.
+
+8
+00:00:24,654 --> 00:00:25,323
+Look closely.
+
+9
+00:00:25,323 --> 00:00:32,420
+A stone lantern hangs in the air, a gate stands in the water, the columns run into the pagoda, and a crate blocks the way onto the bridge.
+
+10
+00:00:33,220 --> 00:00:34,221
+Click Check Layout.
+
+11
+00:00:34,221 --> 00:00:34,958
+Nothing moves.
+
+12
+00:00:34,958 --> 00:00:41,490
+The add-on only selects the objects that have a problem, and lists each one in the panel, so you know exactly what is wrong.
+
+13
+00:00:42,290 --> 00:00:43,384
+Now click Spread Out.
+
+14
+00:00:43,384 --> 00:00:45,519
+Floating objects drop down to the ground.
+
+15
+00:00:45,519 --> 00:00:48,072
+The others move to the nearest free and dry spot.
+
+16
+00:00:48,072 --> 00:00:52,708
+When two things overlap, the larger one stays where it is, and the smaller one gives way.
+
+17
+00:00:52,708 --> 00:00:56,510
+If you do not like the result, press Control Z, and everything goes back.
+
+18
+00:00:57,310 --> 00:00:59,453
+The same panel also has ready made parts.
+
+19
+00:00:59,453 --> 00:01:05,516
+Place the 3D cursor, then pick a part: an arched bridge, a stone lantern, a torii gate, a pagoda, or ruined columns.
+
+20
+00:01:05,516 --> 00:01:07,920
+Each one lands on the ground under the cursor.
+
+21
+00:01:08,720 --> 00:01:10,219
+The bridge is a special case.
+
+22
+00:01:10,219 --> 00:01:13,890
+Put the cursor over water, and it stretches from one bank to the other.
+
+23
+00:01:13,890 --> 00:01:19,060
+You can change the angle, the width and the size in the panel that appears in the lower left corner.
+
+24
+00:01:19,860 --> 00:01:21,812
+How does the add-on know what is what?
+
+25
+00:01:21,812 --> 00:01:25,150
+Objects with names like ground, floor or terrain count as ground.
+
+26
+00:01:25,150 --> 00:01:27,564
+Names like water, river or pond count as water.
+
+27
+00:01:27,564 --> 00:01:33,830
+If it guesses wrong, give the object a custom property called g l a layout, and set it to ground, water, thing, or ignore.
+
+28
+00:01:34,630 --> 00:01:35,968
+That is the layout check.
+
+29
+00:01:35,968 --> 00:01:39,500
+Run it after you move things around, before you export your level.
+
+30
+00:01:39,500 --> 00:01:40,570
+Thanks for watching.
