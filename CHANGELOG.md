@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.74.1 — Spread Out leaves nothing on the water's edge
+
+- **Spread Out** could move a thing to a spot where part of its base was still in the water (a gate on the edge of a pond). A new place now has to be completely dry, with a small margin.
+
 ## 0.74.0 — check the layout, ready parts, bridges in worlds
 
 - **Check Layout / Spread Out** (new *Layout & Parts* panel): *Check Layout* reports and selects whatever floats, stands in water, overlaps something else or blocks a bridge; *Spread Out* drops the floating things and moves the others to the nearest free, dry spot on the ground (Undo brings them back). Nothing moves without a click. It works on hand-built scenes and on plan buildings; no AI, no server.

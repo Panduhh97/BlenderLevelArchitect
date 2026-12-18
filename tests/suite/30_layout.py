@@ -75,3 +75,16 @@ addon.layout_spread(bpy.context)
 _lo_stored = addon.plan_read_from_blend("lo")
 addon.plan_build(bpy.context, _lo_stored)
 check("Layout: a moved plan house keeps its new place after Build", _lo_kinds() == [], str(_lo_kinds()))
+
+for _o in list(bpy.data.objects):
+    bpy.data.objects.remove(_o, do_unlink=True)
+for _c in list(bpy.data.collections):
+    bpy.data.collections.remove(_c)
+_lo_slab("Ground", 60, 40, -1.0, 0.0)
+_lo_slab("Pond_water", 14, 11, -0.5, 0.12, 8, -1)
+_lo_gate = addon.part_create(bpy.context, 'TORII', (11.5, -4.8, 0.0), size=0.8)
+addon.layout_spread(bpy.context)
+bpy.context.view_layer.update()
+_lo_base = [_lo_gate.matrix_world @ v.co for v in _lo_gate.data.vertices if v.co.z < 0.1]
+_lo_wetv = [v for v in _lo_base if 1.0 < v.x < 15.0 and -6.5 < v.y < 4.5]
+check("Layout: a gate moved out of a pond stands completely dry, not on the water's edge", not _lo_wetv, "%d of %d base vertices wet" % (len(_lo_wetv), len(_lo_base)))

@@ -29,6 +29,7 @@ _LAYOUT_EXPORT_COPY_RE = re.compile(r"(_LOD\d+|[-_]col(only)?(\.\d+)?$|^UCX_)")
 # ==============================================================================
 LAYOUT_FLOAT_GAP = 0.15        # metres of air under a thing before it counts as floating
 LAYOUT_TOUCH = 0.15            # footprints may intrude this far before it counts as an overlap
+LAYOUT_SHORE = 0.3             # dry margin round the base of a thing that is moved
 LAYOUT_BRIDGE_CLEAR = 1.5      # free way needed in front of each end of a bridge
 _LAYOUT_GROUND_RE = re.compile(r"(^|[^a-z])(terrain|ground|floor|land|teren|tlo|pod)", re.IGNORECASE)
 _LAYOUT_WATER_RE = re.compile(r"(water|river|sea_|_sea|lake|pond|voda|jezero|rijeka)", re.IGNORECASE)
@@ -191,6 +192,19 @@ def _layout_in_water(data, t, dx=0.0, dy=0.0, dz=0.0):
     return wet >= max(1, 0.3 * len(pts))
 
 
+def _layout_touches_water(data, t, dx, dy, dz):
+    """Is any part of the base, plus a small shore margin, wet? Stricter than the check: a new place must be fully dry."""
+    if not data["water"]:
+        return False
+    cx, cy = t["centre"]
+    pts = [t["centre"]]
+    for x, y in t["low"]:
+        d = math.hypot(x - cx, y - cy)
+        k = 1.0 + LAYOUT_SHORE / d if d > 1e-6 else 1.0
+        pts.append((cx + (x - cx) * k, cy + (y - cy) * k))
+    return any(_layout_wet(data, x + dx, y + dy, t["zmin"] + dz) for x, y in pts)
+
+
 def _layout_overlap(a, b, dx=0.0, dy=0.0, dz=0.0):
     """Does thing `a`, shifted by (dx, dy, dz), run into thing `b`? A small thing wholly inside a much larger footprint is
     taken to be furniture or a yard's contents, not a collision."""
@@ -281,7 +295,7 @@ def _layout_free_spot(data, t):
         if any(h is None for h in hs) or max(hs) - min(hs) > max(1.0, 0.25 * size):
             continue
         dz = min(hs) - t["zmin"]
-        if _layout_in_water(data, t, dx, dy, dz) or _layout_blocks_bridge(data, t, dx, dy, dz):
+        if _layout_touches_water(data, t, dx, dy, dz) or _layout_blocks_bridge(data, t, dx, dy, dz):
             continue
         if any(_layout_overlap(t, o, dx, dy, dz) for o in others):
             continue
