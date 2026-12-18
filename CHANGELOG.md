@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.74.3 — cave floors no longer flicker
+
+- **Room Shape: Cave**: the round floor under each chamber lay 3 mm above the floor tiles, and neighbouring ones at one height, so the floor showed stripes. It now lies under the tiles and only fills the rim up to the ring wall.
+
 ## 0.74.2 — Step 1 clears the old layout
 
 - **Step 1** now removes the walls, stairs, doors and props of the previous layout. Before, they stayed in the scene until their own step was run again, so old doors and stairs could hang in the air. Frozen copies are not touched.

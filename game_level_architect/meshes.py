@@ -89,6 +89,9 @@ def _add_corner_rounding_modifier(obj, radius):
     return mod
 
 
+CAVE_DISC_DROP = 0.02  # metres between a cave chamber's disc and the tile tops, and between overlapping discs
+
+
 def _build_round_room_floor_mesh(solver, tile_size, fine_level_height, room_shape_sides, epsilon=0.003, thickness=0.0):
     """A single flat n-gon face per Round room, sitting a hair above the
     existing per-tile floor cubes the Blueprint's own Geometry Nodes
@@ -111,6 +114,7 @@ def _build_round_room_floor_mesh(solver, tile_size, fine_level_height, room_shap
     material list (room_materials[room_ids_in_order[k]])."""
     verts, faces, material_indices = [], [], []
     room_ids_in_order = []
+    under = []  # (x, y, rx, ry, floor z, layer) of the discs placed under the tiles
     for room_id, room in enumerate(solver.rooms):
         if solver.room_shapes.get(room_id) != 'ROUND':
             continue
@@ -145,6 +149,16 @@ def _build_round_room_floor_mesh(solver, tile_size, fine_level_height, room_shap
         cy = (y + (rl - 1) / 2.0) * tile_size
         rx = (rw / 2.0) * tile_size
         ry = (rl / 2.0) * tile_size
+
+        if room_id not in solver.ported_rooms:
+            # A cave chamber keeps its floor tiles, and chambers overlap each other. A disc 3 mm above the tiles, or two
+            # discs at one height, flicker in the viewport: put the disc under the tiles (it only fills the rim out to
+            # the ring wall) and give overlapping discs different depths.
+            taken = {layer for ox, oy, orx, ory, oz, layer in under
+                     if oz == room['z'] and abs(cx - ox) < rx + orx and abs(cy - oy) < ry + ory}
+            layer = next(k for k in range(len(under) + 1) if k not in taken)
+            under.append((cx, cy, rx, ry, room['z'], layer))
+            world_z = room['z'] * fine_level_height + z_offset - CAVE_DISC_DROP * (layer + 1)
 
         if room_id in solver.ported_rooms:
             # the only floor of the room: a smooth slab out to the rim, plus a strip under each doorway out to the rectangle's edge
