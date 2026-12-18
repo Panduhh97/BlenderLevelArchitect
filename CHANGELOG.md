@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.74.0 — check the layout, ready parts, bridges in worlds
 
 - **Check Layout / Spread Out** (new *Layout & Parts* panel): *Check Layout* reports and selects whatever floats, stands in water, overlaps something else or blocks a bridge; *Spread Out* drops the floating things and moves the others to the nearest free, dry spot on the ground (Undo brings them back). Nothing moves without a click. It works on hand-built scenes and on plan buildings; no AI, no server.
 - **Ready parts** at the 3D cursor: arched bridge (reaches from bank to bank over water), stone lantern, torii, pagoda, ruined columns. Each stands on the ground below the cursor.

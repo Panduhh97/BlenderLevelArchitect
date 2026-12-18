@@ -44,6 +44,8 @@ Everything is procedural, seeded and reproducible, comes with real doors, window
 </tr>
 </table>
 
+**New in 0.74.0:** *Check Layout* and *Spread Out* find and fix things that float, stand in water, overlap or block a bridge; ready parts (arched bridge, stone lantern, torii, pagoda, ruined columns); bridges over the rivers of generated worlds. See the [user guide](docs/USER_GUIDE.md#layout-check-and-ready-parts).
+
 ## Characters, vehicles and items
 
 The **Models** mode generates game models with their pivots, skeleton and painted textures; the **Animations** mode builds

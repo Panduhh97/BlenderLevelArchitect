@@ -4,7 +4,7 @@ Internal dev-facing doc: what's built, what's known-broken, what's next. Not for
 (see `dist/README.md` for that). Source of truth for the addon's actual behavior is always
 the `game_level_architect/` package — this file can drift out of date; the code can't.
 
-Current version: **0.73.0** (see `bl_info` in `game_level_architect/__init__.py`).
+Current version: **0.74.0** (see `bl_info` in `game_level_architect/__init__.py`).
 
 ## Code layout
 
@@ -1064,7 +1064,7 @@ GN complexity there specifically.
 
 ---
 
-- [x] **Layout check, Spread Out, ready parts** (unreleased, `game_level_architect/layout.py`, tests in
+- [x] **Layout check, Spread Out, ready parts** (0.74.0, `game_level_architect/layout.py`, tests in
       `tests/suite/30_layout.py`): scene objects classified as ground / water / bridge / thing, BVH ray casts for
       support and water depth, convex-hull overlap, spiral search for a free spot; arched bridges at the world
       generator's river crossings.
