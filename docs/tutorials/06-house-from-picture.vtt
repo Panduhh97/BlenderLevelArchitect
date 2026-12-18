@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.280
+You can build a house straight from a picture of its floor plan, and import drawings of whole sites.
+
+2
+00:00:06.080 --> 00:00:12.490
+The picture needs black walls on a light background, with furniture and text as thin lines, and doors drawn as swing arcs.
+
+3
+00:00:12.490 --> 00:00:15.170
+Walls should be straight and square to the picture.
+
+4
+00:00:15.970 --> 00:00:21.557
+In Plans mode press House from Floor Plan Picture, choose the file, and set the real width of the drawing.
+
+5
+00:00:21.557 --> 00:00:22.664
+That gives the scale.
+
+6
+00:00:22.664 --> 00:00:23.560
+Then press Build.
+
+7
+00:00:24.360 --> 00:00:27.573
+Walls, windows, doors with leaves that open, floor and roof.
+
+8
+00:00:27.573 --> 00:00:30.840
+The opening lowest in the picture becomes the front entrance.
+
+9
+00:00:31.640 --> 00:00:36.229
+For a whole site, draw it in Inkscape or a CAD program and import the S V G or D X F file.
+
+10
+00:00:36.229 --> 00:00:39.390
+Shapes labelled house, yard, road or tree become those things.
+
+11
+00:00:40.190 --> 00:00:41.858
+A house can have several floors.
+
+12
+00:00:41.858 --> 00:00:49.310
+Choose the ground floor, list the pictures of the upper floors, drawn to the same scale, and then add the stairs with the edit a parameter box.
+
+13
+00:00:50.110 --> 00:00:55.742
+You can also build a whole level from a tile map picture, the kind of map that sixteen bit action games used.
+
+14
+00:00:55.742 --> 00:00:58.790
+Set the tile size in pixels and in meters, and press Build.
+
+15
+00:00:59.590 --> 00:01:05.644
+Every tile gets a role from its color and texture: floor, green mass for trees, rough mass for stone walls, or water.
+
+16
+00:01:05.644 --> 00:01:08.800
+A walk check then tells you which parts the player can reach.
+
+17
+00:01:09.600 --> 00:01:17.460
+Export Tile Map Package writes the level as a model together with a file of walkable areas, an entrance and an exit, so your game can use it right away.
+
+18
+00:01:18.260 --> 00:01:20.420
+For the best result, use a clean picture.
+
+19
+00:01:20.420 --> 00:01:22.844
+Keep the walls straight, and check the result.
+
+20
+00:01:22.844 --> 00:01:25.900
+A door whose arc was not recognized stays an open doorway.
+
+21
+00:01:26.700 --> 00:01:30.046
+Your own drawings can become walkable places in a few seconds.
+
+22
+00:01:30.046 --> 00:01:32.150
+Next: terrain, biomes and whole worlds.

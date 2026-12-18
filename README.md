@@ -343,6 +343,8 @@ levels above a basement, on stilts, as dwelling or storage — and they can be *
 
 ## Tutorials
 
+**[▶ Watch the series in the player](https://dottyboy.github.io/GameArchitect/)**
+
 The tutorial series, one short video per feature:
 
 | # | Video | Length | Subtitles |

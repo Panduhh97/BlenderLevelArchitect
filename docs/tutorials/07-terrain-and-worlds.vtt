@@ -1,0 +1,89 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:06.440
+In this video we put buildings on real ground, and then generate a whole island world with rivers, roads and settlements.
+
+2
+00:00:07.240 --> 00:00:09.696
+In Plans mode choose a biome and add a terrain.
+
+3
+00:00:09.696 --> 00:00:13.719
+You get a meadow with a hamlet, a farm, a watchtower and a path between them.
+
+4
+00:00:13.719 --> 00:00:16.070
+The ground is flattened under every building.
+
+5
+00:00:16.870 --> 00:00:20.789
+There are six biomes: meadow, forest, desert, tundra, mountains and island.
+
+6
+00:00:20.789 --> 00:00:23.350
+Here is the desert, with dunes, cacti and stones.
+
+7
+00:00:24.150 --> 00:00:25.617
+The World mode goes further.
+
+8
+00:00:25.617 --> 00:00:28.447
+It makes maps first: height, rivers, lakes and biomes.
+
+9
+00:00:28.447 --> 00:00:32.745
+Then it places towns, castles and farms on level ground and joins them with roads.
+
+10
+00:00:32.745 --> 00:00:35.260
+Set the size and seed, and press Generate World.
+
+11
+00:00:36.060 --> 00:00:38.896
+Where a road crosses a river there is an arched bridge.
+
+12
+00:00:38.896 --> 00:00:44.260
+Export World writes one G L B file for every chunk, so a game engine can load the island piece by piece.
+
+13
+00:00:45.060 --> 00:00:49.155
+The island biome puts land in the middle, with a beach and the sea all around.
+
+14
+00:00:49.155 --> 00:00:52.620
+Mountains give tall relief, forests in the valleys and snow above.
+
+15
+00:00:53.420 --> 00:00:55.453
+The relief is made with geometry nodes.
+
+16
+00:00:55.453 --> 00:01:01.500
+You can change height, feature size, roughness or sea level in the modifier, and the ground and water react at once.
+
+17
+00:01:02.300 --> 00:01:04.105
+For worlds there are more options.
+
+18
+00:01:04.105 --> 00:01:10.690
+Erosion cuts gullies and lets steep slopes slide, rock strata step the land into layers, and river meander bends the rivers.
+
+19
+00:01:11.490 --> 00:01:12.911
+Places are chosen by rules.
+
+20
+00:01:12.911 --> 00:01:20.490
+Each kind has its own allowed biomes, height, distance to water and slope, and the ground under it is levelled before rivers and roads are made.
+
+21
+00:01:21.290 --> 00:01:28.190
+When you export the world you also get maps of height and biomes, and an overview picture, together with a list of places and roads.
+
+22
+00:01:28.990 --> 00:01:33.810
+Next we check the layout and add ready made parts, and after that, characters and vehicles.
